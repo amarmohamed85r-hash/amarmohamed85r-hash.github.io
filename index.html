@@ -88,7 +88,7 @@
   .out{margin-top:16px}
   .out pre{margin-top:0}
 
-  .sample-frame{width:100%;height:430px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:16px}
+  .sample-frame{width:100%;height:545px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:16px}
 
   .contact{background:var(--accent-soft);border-radius:16px;padding:34px;border:1px solid #cfe3da}
   .contact h2{margin-bottom:12px}
@@ -296,9 +296,10 @@ h1{font-size:30px;margin:0 0 10px;letter-spacing:-.3px}
     var ports = Math.max(0, Number(document.getElementById('ports').value) || 0);
 
     // حساب بسيط للعرض بس — الـ endpoint الحقيقية بتستخدم موديل مدرّب
-    var risk = (ports * 0.9) + (pkts / Math.max(dur,1)) * 0.35;
-    var attack = risk > 12;
-    var conf = attack ? Math.min(0.97, 0.55 + risk/60) : Math.max(0.62, 0.97 - risk/40);
+    var pps = pkts / Math.max(dur, 1);
+    var risk = (ports * 0.5) + (pps * 0.08);
+    var attack = risk > 15;
+    var conf = attack ? Math.min(0.97, 0.6 + risk/120) : Math.max(0.66, 0.97 - risk/40);
 
     var payload = {
       prediction: attack ? "ATTACK" : "BENIGN",
